@@ -122,6 +122,10 @@ code {
   margin-top: 1.2rem;
 }
 
+.hidden-sidebar-item {
+  display: none;
+}
+
 /* for pdf
 .markdown {
   font-size: 10pt;
@@ -133,14 +137,27 @@ code {
 */
 ```
 
+**`docs/00-toc.md`**
+```md
+---
+title: Docusaurus Demo
+slug: /
+---
+
+This is the table of contents. `slug: /` makes this the root.
+
+- Chapter 1. [Introduction](/intro)
+- Chapter 2. [Chapter2](/chapter2/intro)
+  - 2.1. [Section2.1](/chapter2/sect2.1)
+```
+
 **`docs/01-intro.md`**
 ```md
 ---
 title: Chapter 1. Introduction
-slug: /
 ---
 
-This is the introduction. `slug: /` make this the root.
+This is the introduction.
 ```
 
 **`docs/02-chapter2/_category_.json`**
@@ -148,6 +165,16 @@ This is the introduction. `slug: /` make this the root.
 {
   "label": "Chapter 2. Chapter2"
 }
+```
+
+**`docs/02-chapter2/00-intro.md`**
+```md
+---
+title: Chapter 2. Chapter2
+sidebar_class_name: hidden-sidebar-item
+---
+
+- 2.1. [Section2.1](/chapter2/sect2.1)
 ```
 
 **`docs/02-chapter2/01-sect2.1.md`**
