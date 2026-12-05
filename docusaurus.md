@@ -75,9 +75,9 @@ const config: Config = {
       ],
     },
     prism: {
-       ...
-+      additionalLanguages: ["csharp", "toml"],
-     },
+      ...
+      additionalLanguages: ["bash", "csharp", "toml"],
+    },
     docs: { sidebar: { hideable: true } },
     tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 4 },
   } ...,
