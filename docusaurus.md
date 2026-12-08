@@ -66,7 +66,7 @@ const config: Config = {
       logo: {
         alt: "",
         ...
-      }
+      },
       items: [
         {
           href: "https://github.com/bradhezh/doc-demo",
@@ -122,10 +122,6 @@ code {
   margin-top: 1.2rem;
 }
 
-.hidden-sidebar-item {
-  display: none;
-}
-
 /* for pdf
 .markdown {
   font-size: 10pt;
@@ -147,8 +143,11 @@ slug: /
 This is the table of contents. `slug: /` makes this the root.
 
 - Chapter 1. [Introduction](/intro)
-- Chapter 2. [Chapter2](/chapter2/intro)
+- Chapter 2. Chapter2
   - 2.1. [Section2.1](/chapter2/sect2.1)
+  - 2.2. Section2.2
+    - 2.2.1. [Section2.2.1](/chapter2/sect2.2/sect2.2.1)
+    - 2.2.2. [Section2.2.2](/chapter2/sect2.2/sect2.2.2)
 ```
 
 **`docs/01-intro.md`**
@@ -167,16 +166,6 @@ This is the introduction.
 }
 ```
 
-**`docs/02-chapter2/00-intro.md`**
-```md
----
-title: Chapter 2. Chapter2
-sidebar_class_name: hidden-sidebar-item
----
-
-- 2.1. [Section2.1](/chapter2/sect2.1)
-```
-
 **`docs/02-chapter2/01-sect2.1.md`**
 ```md
 ---
@@ -184,6 +173,112 @@ title: 2.1. Section2.1
 ---
 
 This is section 2.1.
+```
+
+**`docs/02-chapter2/02-sect2.2/_category_.json`**
+```json
+{
+  "label": "2.2. Section2.2"
+}
+```
+
+**`docs/02-chapter2/02-sect2.2/01-sect2.2.1.md`**
+```md
+---
+title: 2.2.1. Section2.2.1
+---
+
+This is section 2.2.1.
+```
+
+**`docs/02-chapter2/02-sect2.2/02-sect2.2.2.md`**
+```md
+---
+title: 2.2.2. Section2.2.2
+---
+
+This is section 2.2.2.
+
+---
+
+## Inner Section
+
+The right-side _Table of Contents_ (**ToC**) is generated from inner section headings (`##`, `###`, ...).
+
+### Subsection
+
+- Subscript: H<sub>2</sub>O  
+  A paragraph.
+  1. Level 2  
+     A paragraph.
+     1. Level 3  
+        A paragraph.
+        - Level 4
+- Superscript: x<sup>2</sup>
+  - Level 2
+- A inline formula: $E = mc^2$
+- A formula block:
+
+$$
+\int_{a}^{b} f(x) \, dx = F(b) - F(a)
+$$
+
+---
+
+## Links
+
+[Link](https://bradhezh.github.io/markdown-example/)  
+https://bradhezh.github.io/markdown-example/
+
+[Brad](mailto:bradhezh@gmail.com)  
+bradhezh@gmail.com
+
+Click [<img src='/doc-demo/img/favicon.ico' />](/img/docusaurus-social-card.jpg)
+
+## Figures
+
+<figure align="center">
+  <img src="/doc-demo/img/computer.svg" alt="Docusaurus" />
+  <figcaption>Description</figcaption>
+</figure>
+
+## Tables
+
+:::note[Description]
+
+| Left             |      Center      |            Right |
+| :--------------- | :--------------: | ---------------: |
+| left             |      center      |            right |
+| ---------------- | ---------------- | ---------------- |
+
+:::
+
+<table>
+  <caption>Description</caption>
+  <thead>
+    <tr><th rowspan="2">Head</th><th colspan="2">Head</th></tr>
+    <tr><th>Head</th><th>Head</th></tr>
+  </thead>
+  <tbody>
+    <tr><td colspan="2" align="center">cell</td><td align="right">cell</td></tr>
+  </tbody>
+</table>
+
+## Code Blocks
+
+\```typescript title="src/app.ts" showLineNumbers {1,6}
+interface User {
+  id: number;
+  name: string;
+}
+
+function hello(user: User) {
+  return `Hello, ${user.name}!`;
+}
+
+const brad = { id: 0, name: "Brad" };
+console.log(hello(brad));
+\```
 ```
 
 **`.github/workflows/ghpages.yml`**
